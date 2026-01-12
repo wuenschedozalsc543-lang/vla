@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>无畏契约FIRE杯 - 官方报名通道</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        // Tailwind 自定义配置 - 电竞风格配色
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF4655',    // 无畏契约主题红
+                        secondary: '#0F172A',  // 深海黑背景
+                        accent: '#2563EB',     // 官方蓝
+                        neutral: '#1E293B',    // 卡片背景
+                        light: '#F8FAFC',      // 浅色文字
+                    },
+                    fontFamily: {
+                        game: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow { text-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+            .bg-blur { backdrop-filter: blur(6px); }
+            .card-hover { @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/20; }
+            .btn-primary { @apply bg-primary text-white py-3 px-6 rounded-lg font-bold transition-all hover:bg-primary/90 active:scale-95; }
+            .input-style { @apply w-full bg-neutral/80 border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent; }
+            .select-style { @apply w-full bg-neutral/80 border border-gray-700 rounded-lg px-4 py-2.5 text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent appearance-none bg-no-repeat bg-right pr-8; }
+        }
+    </style>
+</head>
+<body class="font-game bg-secondary text-light min-h-screen">
+    <!-- 顶部导航栏 -->
+    <header class="sticky top-0 z-50 bg-secondary/95 bg-blur border-b border-gray-800">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="text-2xl font-bold text-primary flex items-center gap-2">
+                <<i class="fa-solid fa-fire-flame-curved"></</i>
+                <span>无畏契约 FIRE 杯</span>
+            </div>
+            <nav class="hidden md:flex gap-6 text-lg">
+                <a href="#home" class="hover:text-primary transition-colors">首页</a>
+                <a href="#notice" class="hover:text-primary transition-colors">报名须知</a>
+                <a href="#form" class="hover:text-primary transition-colors">报名表单</a>
+                <a href="#contact" class="hover:text-primary transition-colors">咨询方式</a>
+            </nav>
+            <button class="md:hidden text-white text-xl" id="mobileMenuBtn">
+                <<i class="fa-solid fa-bars"></</i>
+            </button>
+        </div>
+        <!-- 移动端菜单 -->
+        <div class="md:hidden hidden bg-neutral border-b border-gray-800" id="mobileMenu">
+            <div class="container mx-auto px-4 py-2 flex flex-col gap-3">
+                <a href="#home" class="py-2 hover:text-primary transition-colors">首页</a>
+                <a href="#notice" class="py-2 hover:text-primary transition-colors">报名须知</a>
+                <a href="#form" class="py-2 hover:text-primary transition-colors">报名表单</a>
+                <a href="#contact" class="py-2 hover:text-primary transition-colors">咨询方式</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 首页横幅 -->
+    <section id="home" class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 bg-black/75 z-10"></div>
+        <div class="absolute inset-0 bg-[url('https://p.qqan.com/up/2023-8/16918938377394892.jpg')] bg-cover bg-center blur-sm"></div>
+        <div class="container mx-auto px-4 text-center z-20">
+            <h1 class="text-[clamp(2.2rem,5vw,4.5rem)] font-bold mb-4 text-white text-shadow leading-tight">
+                无畏契约 <span class="text-primary">FIRE 杯</span>
+            </h1>
+            <p class="text-[clamp(1rem,2vw,1.4rem)] mb-8 max-w-3xl mx-auto text-gray-200">
+                官方认证赛事 · 规范报名通道 | 5-7人组队参赛 | 提交表单后需按要求发送至指定邮箱完成审核
+            </p>
+            <a href="#form" class="btn-primary inline-block">
+                <<i class="fa-solid fa-file-signature mr-2"></</i>立即填写报名表
+            </a>
+        </div>
+        <div class="absolute bottom-6 left-0 right-0 flex justify-center animate-bounce">
+            <a href="#notice" class="text-white text-2xl">
+                <<i class="fa-solid fa-chevron-down"></</i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 报名须知 -->
+    <section id="notice" class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.6rem,3vw,2.5rem)] font-bold mb-4">报名须知</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="max-w-4xl mx-auto bg-secondary rounded-xl p-6 md:p-8 border border-gray-700">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="space-y-4">
+                        <div class="flex gap-3 items-start">
+                            <<i class="fa-solid fa-circle-info text-primary mt-1"></</i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">基本要求</h3>
+                                <p class="text-gray-300 text-sm">战队人数5-7人（含队长），所有成员需年满18周岁，无腾竞职业体系注册经历。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <<i class="fa-solid fa-circle-info text-primary mt-1"></</i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">账号规范</h3>
+                                <p class="text-gray-300 text-sm">游戏账号需为国服正式服实名账号，无封禁记录，报名后不可更换，QQ号需与游戏账号绑定。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <<i class="fa-solid fa-circle-info text-primary mt-1"></</i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">提交要求</h3>
+                                <p class="text-gray-300 text-sm">填写表单后，需将报名信息发送至官方指定邮箱，邮件主题格式：Fire杯-战队名称-参赛赛道。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <div class="flex gap-3 items-start">
+                            <<i class="fa-solid fa-circle-info text-primary mt-1"></</i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">角色定位</h3>
+                                <p class="text-gray-300 text-sm">可选择：决斗、先锋、控场、哨卫，需与实际擅长位置一致，便于赛事分组适配。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <<i class="fa-solid fa-circle-info text-primary mt-1"></</i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">替补规则</h3>
+                                <p class="text-gray-300 text-sm">替补队员需提前登记，如需替补登场，需至少提前6小时告知主办方。</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <<i class="fa-solid fa-circle-info text-primary mt-1"></</i>
+                            <div>
+                                <h3 class="font-bold text-lg mb-1">违规说明</h3>
+                                <p class="text-gray-300 text-sm">信息虚假、逾期提交、违规更换选手等行为，将视为无效报名，取消参赛资格。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心报名表单 -->
+    <section id="form" class="py-16 bg-secondary">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.6rem,3vw,2.5rem)] font-bold mb-4">官方报名表单</h2>
+                <p class="text-gray-400 text-base mb-2">请准确填写所有必填项，带 <span class="text-red-500">*</span> 为必填项</p>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full mt-4"></div>
+            </div>
+
+            <div class="max-w-5xl mx-auto bg-neutral rounded-xl p-6 md:p-8 border border-gray-700">
+                <form id="signupForm" class="space-y-8" onsubmit="return submitForm()">
+                    <!-- 一、战队基础信息 -->
+                    <div class="border-b border-gray-700 pb-6">
+                        <h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+                            <<i class="fa-solid fa-shield-halved text-primary"></</i>一、战队基础信息
+                        </h3>
+                        <div class="grid md:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-gray-300 mb-2">战队名称 <span class="text-red-500">*</span></label>
+                                <input type="text" class="input-style" id="teamName" required placeholder="不得含侵权、色情、反动、低俗及广告信息">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2">战队人数 <span class="text-red-500">*</span></label>
+                                <input type="number" class="input-style" id="teamNum" min="5" max="7" required placeholder="5-7人（含队长）">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2">队长姓名 <span class="text-red-500">*</span></label>
+                                <input type="text" class="input-style" id="capName" required placeholder="需为战队注册成员">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2">队长联系电话 <span class="text-red-500">*</span></label>
+                                <input type="tel" class="input-style" id="capPhone" required placeholder="确保24小时畅通，用于赛事通知" pattern="1[3-9]\d{9}">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2">队长QQ账号 <span class="text-red-500">*</span></label>
+                                <input type="text" class="input-style" id="capQq" required placeholder="需与游戏账号绑定" pattern="\d{5,13}">
+                            </div>
+                            <div>
+                                <label class="block text-gray-300 mb-2">队长电子邮箱 <span class="text-red-500">*</span></label>
+                                <input type="email" class="input-style" id="capEmail" required placeholder="用于接收赛事规则、赛程等正式文件">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label class="block text-gray-300 mb-2">战队口号（可选）</label>
+                                <input type="text" class="input-style" id="teamSlogan" maxlength="20" placeholder="不超过20字，积极健康正能量">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 二、战队成员详情 -->
+                    <div class="border-b border-gray-700 pb-6">
+                        <h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+                            <<i class="fa-solid fa-users text-primary"></</i>二、战队成员详情（含队长，最少填写5人）
+                        </h3>
+                        <p class="text-gray-400 text-sm mb-4">注：角色定位请选择决斗、先锋、控场、哨卫，游戏账号需为国服正式服实名账号</p>
+                        
+                        <!-- 成员表格 - 响应式设计 -->
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="border-b border-gray-700">
+                                        <<th class="py-3 px-2 text-left">序号</</th>
+                                        <<th class="py-3 px-2 text-left">姓名 <span class="text-red-500">*</span></</th>
+                                        <<th class="py-3 px-2 text-left">游戏账号（QQ号）<span class="text-red-500">*</span></</th>
+                                        <<th class="py-3 px-2 text-left">游戏昵称 <span class="text-red-500">*</span></</th>
+                                        <<th class="py-3 px-2 text-left">段位 <span class="text-red-500">*</span></</th>
+                                        <<th class="py-3 px-2 text-left">角色定位 <span class="text-red-500">*</span></</th>
+                                        <<th class="py-3 px-2 text-left">是否替补</</th>
+                                        <<th class="py-3 px-2 text-left">联系方式 <span class="text-red-500">*</span></</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- 成员1 -->
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-3 px-2">1</td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memName[]" required placeholder="真实姓名"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memQq[]" required placeholder="QQ号" pattern="\d{5,13}"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memNick[]" required placeholder="游戏内昵称"></td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRank[]" required>
+                                                <option value="">选择段位</option>
+                                                <option value="青铜">青铜</option>
+                                                <option value="白银">白银</option>
+                                                <option value="黄金">黄金</option>
+                                                <option value="铂金">铂金</option>
+                                                <option value="钻石">钻石</option>
+                                                <option value="不朽">不朽</option>
+                                                <option value="无畏">无畏</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRole[]" required>
+                                                <option value="">选择定位</option>
+                                                <option value="决斗">决斗</option>
+                                                <option value="先锋">先锋</option>
+                                                <option value="控场">控场</option>
+                                                <option value="哨卫">哨卫</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <div class="flex gap-3">
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub1" value="否" checked> 否</label>
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub1" value="是"> 是</label>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2"><input type="tel" class="input-style" name="memPhone[]" required placeholder="手机号" pattern="1[3-9]\d{9}"></td>
+                                    </tr>
+                                    <!-- 成员2 -->
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-3 px-2">2</td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memName[]" required placeholder="真实姓名"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memQq[]" required placeholder="QQ号" pattern="\d{5,13}"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memNick[]" required placeholder="游戏内昵称"></td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRank[]" required>
+                                                <option value="">选择段位</option>
+                                                <option value="青铜">青铜</option>
+                                                <option value="白银">白银</option>
+                                                <option value="黄金">黄金</option>
+                                                <option value="铂金">铂金</option>
+                                                <option value="钻石">钻石</option>
+                                                <option value="不朽">不朽</option>
+                                                <option value="无畏">无畏</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRole[]" required>
+                                                <option value="">选择定位</option>
+                                                <option value="决斗">决斗</option>
+                                                <option value="先锋">先锋</option>
+                                                <option value="控场">控场</option>
+                                                <option value="哨卫">哨卫</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <div class="flex gap-3">
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub2" value="否" checked> 否</label>
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub2" value="是"> 是</label>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2"><input type="tel" class="input-style" name="memPhone[]" required placeholder="手机号" pattern="1[3-9]\d{9}"></td>
+                                    </tr>
+                                    <!-- 成员3 -->
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-3 px-2">3</td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memName[]" required placeholder="真实姓名"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memQq[]" required placeholder="QQ号" pattern="\d{5,13}"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memNick[]" required placeholder="游戏内昵称"></td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRank[]" required>
+                                                <option value="">选择段位</option>
+                                                <option value="青铜">青铜</option>
+                                                <option value="白银">白银</option>
+                                                <option value="黄金">黄金</option>
+                                                <option value="铂金">铂金</option>
+                                                <option value="钻石">钻石</option>
+                                                <option value="不朽">不朽</option>
+                                                <option value="无畏">无畏</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRole[]" required>
+                                                <option value="">选择定位</option>
+                                                <option value="决斗">决斗</option>
+                                                <option value="先锋">先锋</option>
+                                                <option value="控场">控场</option>
+                                                <option value="哨卫">哨卫</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <div class="flex gap-3">
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub3" value="否" checked> 否</label>
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub3" value="是"> 是</label>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2"><input type="tel" class="input-style" name="memPhone[]" required placeholder="手机号" pattern="1[3-9]\d{9}"></td>
+                                    </tr>
+                                    <!-- 成员4 -->
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-3 px-2">4</td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memName[]" required placeholder="真实姓名"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memQq[]" required placeholder="QQ号" pattern="\d{5,13}"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memNick[]" required placeholder="游戏内昵称"></td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRank[]" required>
+                                                <option value="">选择段位</option>
+                                                <option value="青铜">青铜</option>
+                                                <option value="白银">白银</option>
+                                                <option value="黄金">黄金</option>
+                                                <option value="铂金">铂金</option>
+                                                <option value="钻石">钻石</option>
+                                                <option value="不朽">不朽</option>
+                                                <option value="无畏">无畏</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRole[]" required>
+                                                <option value="">选择定位</option>
+                                                <option value="决斗">决斗</option>
+                                                <option value="先锋">先锋</option>
+                                                <option value="控场">控场</option>
+                                                <option value="哨卫">哨卫</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <div class="flex gap-3">
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub4" value="否" checked> 否</label>
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub4" value="是"> 是</label>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2"><input type="tel" class="input-style" name="memPhone[]" required placeholder="手机号" pattern="1[3-9]\d{9}"></td>
+                                    </tr>
+                                    <!-- 成员5 -->
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-3 px-2">5</td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memName[]" required placeholder="真实姓名"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memQq[]" required placeholder="QQ号" pattern="\d{5,13}"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memNick[]" required placeholder="游戏内昵称"></td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRank[]" required>
+                                                <option value="">选择段位</option>
+                                                <option value="青铜">青铜</option>
+                                                <option value="白银">白银</option>
+                                                <option value="黄金">黄金</option>
+                                                <option value="铂金">铂金</option>
+                                                <option value="钻石">钻石</option>
+                                                <option value="不朽">不朽</option>
+                                                <option value="无畏">无畏</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRole[]" required>
+                                                <option value="">选择定位</option>
+                                                <option value="决斗">决斗</option>
+                                                <option value="先锋">先锋</option>
+                                                <option value="控场">控场</option>
+                                                <option value="哨卫">哨卫</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <div class="flex gap-3">
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub5" value="否" checked> 否</label>
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub5" value="是"> 是</label>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2"><input type="tel" class="input-style" name="memPhone[]" required placeholder="手机号" pattern="1[3-9]\d{9}"></td>
+                                    </tr>
+                                    <!-- 成员6（可选） -->
+                                    <tr class="border-b border-gray-800">
+                                        <td class="py-3 px-2">6</td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memName[]" placeholder="真实姓名（可选）"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memQq[]" placeholder="QQ号（可选）" pattern="\d{5,13}"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memNick[]" placeholder="游戏内昵称（可选）"></td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRank[]">
+                                                <option value="">选择段位（可选）</option>
+                                                <option value="青铜">青铜</option>
+                                                <option value="白银">白银</option>
+                                                <option value="黄金">黄金</option>
+                                                <option value="铂金">铂金</option>
+                                                <option value="钻石">钻石</option>
+                                                <option value="不朽">不朽</option>
+                                                <option value="无畏">无畏</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRole[]">
+                                                <option value="">选择定位（可选）</option>
+                                                <option value="决斗">决斗</option>
+                                                <option value="先锋">先锋</option>
+                                                <option value="控场">控场</option>
+                                                <option value="哨卫">哨卫</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <div class="flex gap-3">
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub6" value="否" checked> 否</label>
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub6" value="是"> 是</label>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2"><input type="tel" class="input-style" name="memPhone[]" placeholder="手机号（可选）" pattern="1[3-9]\d{9}"></td>
+                                    </tr>
+                                    <!-- 成员7（可选） -->
+                                    <tr>
+                                        <td class="py-3 px-2">7</td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memName[]" placeholder="真实姓名（可选）"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memQq[]" placeholder="QQ号（可选）" pattern="\d{5,13}"></td>
+                                        <td class="py-3 px-2"><input type="text" class="input-style" name="memNick[]" placeholder="游戏内昵称（可选）"></td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRank[]">
+                                                <option value="">选择段位（可选）</option>
+                                                <option value="青铜">青铜</option>
+                                                <option value="白银">白银</option>
+                                                <option value="黄金">黄金</option>
+                                                <option value="铂金">铂金</option>
+                                                <option value="钻石">钻石</option>
+                                                <option value="不朽">不朽</option>
+                                                <option value="无畏">无畏</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <select class="select-style" name="memRole[]">
+                                                <option value="">选择定位（可选）</option>
+                                                <option value="决斗">决斗</option>
+                                                <option value="先锋">先锋</option>
+                                                <option value="控场">控场</option>
+                                                <option value="哨卫">哨卫</option>
+                                            </select>
+                                        </td>
+                                        <td class="py-3 px-2">
+                                            <div class="flex gap-3">
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub7" value="否" checked> 否</label>
+                                                <label class="flex items-center gap-1"><input type="radio" name="memSub7" value="是"> 是</label>
+                                            </div>
+                                        </td>
+                                        <td class="py-3 px-2"><input type="tel" class="input-style" name="memPhone[]" placeholder="手机号（可选）" pattern="1[3-9]\d{9}"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 三、参赛资格声明 -->
+                    <div class="border-b border-gray-700 pb-6">
+                        <h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+                            <<i class="fa-solid fa-handshake-angle text-primary"></</i>三、参赛资格声明
+                        </h3>
+                        <div class="bg-secondary rounded-lg p-4 border border-gray-700 mb-4">
+                            <ul class="space-y-2 text-gray-300 text-sm">
+                                <li class="flex gap-2 items-start">
+                                    <<i class="fa-solid fa-check text-primary mt-1"></</i>
+                                    <span>本战队所有成员均已年满18周岁，身份信息真实有效，无腾竞职业体系注册经历，未获得过本届Fire杯其他赛道晋级名额，符合参赛资格要求；</span>
+                                </li>
+                                <li class="flex gap-2 items-start">
+                                    <<i class="fa-solid fa-check text-primary mt-1"></</i>
+                                    <span>本战队承诺仅使用报名表中登记的成员参赛，无冒名顶替、私自更换选手等行为，如需替补登场，将至少提前6小时告知主办方；</span>
+                                </li>
+                                <li class="flex gap-2 items-start">
+                                    <<i class="fa-solid fa-check text-primary mt-1"></</i>
+                                    <span>本战队成员游戏账号状态良好，无作弊、开挂等违规记录，同意赛事期间使用登记账号参赛，不转借、不共用账号；</span>
+                                </li>
+                                <li class="flex gap-2 items-start">
+                                    <<i class="fa-solid fa-check text-primary mt-1"></</i>
+                                    <span>本战队已认真阅读并同意《无畏契约Fire杯赛事规则》，自愿遵守主办方安排，接受赛事仲裁结果，如有违规行为，自愿放弃参赛资格及所有奖项；</span>
+                                </li>
+                                <li class="flex gap-2 items-start">
+                                    <<i class="fa-solid fa-check text-primary mt-1"></</i>
+                                    <span>同意主办方对战队成员的肖像、战队logo、比赛影像等资料拥有宣传、展示使用权，无需另行支付报酬；</span>
+                                </li>
+                                <li class="flex gap-2 items-start">
+                                    <<i class="fa-solid fa-check text-primary mt-1"></</i>
+                                    <span>承诺比赛过程中遵守体育精神，不使用第三方语音软件，不发表攻击性、嘲讽性言论，不参与任何与赛事相关的投注赌博活动。</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <input type="checkbox" id="agreement" required class="w-4 h-4 text-primary">
+                            <label for="agreement" class="text-gray-300">我已阅读并同意以上所有参赛资格声明 <span class="text-red-500">*</span></label>
+                        </div>
+                    </div>
+
+                    <!-- 四、提交确认 -->
+                    <div>
+                        <h3 class="text-xl font-bold mb-5 flex items-center gap-2">
+                            <<i class="fa-solid fa-paper-plane text-primary"></</i>四、提交确认
+                        </h3>
+                        <div class="bg-secondary rounded-lg p-4 border border-gray-700 mb-6">
+                            <p class="text-gray-300 mb-3">提交要求：</p>
+                            <ol class="space-y-1 text-gray-400 text-sm list-decimal pl-5">
+                                <li>报名表需在报名截止日期前，发送至主办方指定邮箱：<span class="text-primary">2823259492@qq.com</span></li>
+                                <li>邮件主题格式：<span class="text-primary">Fire杯-战队名称-参赛赛道</span></li>
+                                <li>逾期提交、信息不全或虚假填报的报名表，将视为无效报名</li>
+                            </ol>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn-primary w-full md:w-auto text-lg" id="submitBtn">
+                                <<i class="fa-solid fa-save mr-2"></</i>生成报名回执并提交
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- 咨询方式 -->
+    <section id="contact" class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.6rem,3vw,2.5rem)] font-bold mb-4">咨询方式</h2>
+                <div class="w-20 h-1 bg-primary mx-auto rounded-full"></div>
+            </div>
+            <div class="max-w-3xl mx-auto grid md:grid-cols-2 gap-8">
+                <div class="bg-secondary rounded-xl p-6 border border-gray-700 card-hover text-center">
+                    <div class="text-primary text-4xl mb-4"><<i class="fa-brands fa-weixin"></</i></div>
+                    <h3 class="text-xl font-bold mb-3">微信咨询</h3>
+                    <p class="text-gray-300 mb-2">Xiaozeek</p>
+                    <p class="text-gray-300">liyz71</p>
+                </div>
+                <div class="bg-secondary rounded-xl p-6 border border-gray-700 card-hover text-center">
+                    <div class="text-primary text-4xl mb-4"><<i class="fa-brands fa-qq"></</i></div>
+                    <h3 class="text-xl font-bold mb-3">QQ咨询</h3>
+                    <p class="text-gray-300 mb-2">2823259492</p>
+                    <p class="text-gray-300">2510299941</p>
+                </div>
+                <div class="bg-secondary rounded-xl p-6 border border-gray-700 card-hover text-center md:col-span-2">
+                    <div class="text-primary text-4xl mb-4"><<i class="fa-solid fa-envelope"></</i></div>
+                    <h3 class="text-xl font-bold mb-3">报名邮箱</h3>
+                    <p class="text-gray-300">2823259492@qq.com（邮件主题格式：Fire杯-战队名称-参赛赛道）</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-secondary py-6 border-t border-gray-800">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400 text-sm">© 2026 无畏契约FIRE杯赛事组委会 版权所有 | 本赛事为官方认证全民电竞赛事</p>
+            <p class="text-gray-500 text-xs mt-2">请严格按照报名要求提交信息，确保信息真实有效，如有疑问可联系咨询方式中的客服</p>
+        </div>
+    </footer>
+
+    <!-- 报名回执弹窗 -->
+    <div id="receiptModal" class="fixed inset-0 bg-black/80 bg-blur z-50 flex items-center justify-center hidden">
+        <div class="bg-neutral rounded-xl p-6 md:p-8 max-w-2xl w-full mx-4 border border-gray-700">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-primary">报名回执</h3>
+                <button id="closeModal" class="text-gray-400 hover:text-white">
+                    <<i class="fa-solid fa-times text-xl"></</i>
+                </button>
+            </div>
+            <div id="receiptContent" class="text-gray-300 space-y-3 max-h-[60vh] overflow-y-auto">
+                <!-- 回执内容将通过JS动态生成 -->
+            </div>
+            <div class="mt-6 flex gap-3 justify-end">
+                <button id="printReceipt" class="bg-gray-700 text-white py-2 px-4 rounded-lg transition-all hover:bg-gray-600">
+                    <<i class="fa-solid fa-print mr-1"></</i>打印回执
+                </button>
+                <button id="downloadReceipt" class="bg-accent text-white py-2 px-4 rounded-lg transition-all hover:bg-accent/90">
+                    <<i class="fa-solid fa-download mr-1"></</i>下载回执
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 移动端菜单切换
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 页面平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                // 关闭移动端菜单
+                document.getElementById('mobileMenu').classList.add('hidden');
+            });
+        });
+
+        // 表单提交处理
+        let isSubmitting = false;
+        function submitForm() {
+            if (isSubmitting) return false;
+            isSubmitting = true;
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.innerHTML = '<<i class="fa-solid fa-spinner fa-spin mr-2"></</i>提交中...';
+            submitBtn.disabled = true;
+
+            // 收集表单数据
+            const formData = {
+                teamName: document.getElementById('teamName').value,
+                teamNum: document.getElementById('teamNum').value,
+                capName: document.getElementById('capName').value,
+                capPhone: document.getElementById('capPhone').value,
+                capQq: document.getElementById('capQq').value,
+                capEmail: document.getElementById('capEmail').value,
+                teamSlogan: document.getElementById('teamSlogan').value || '无',
+                members: []
+            };
+
+            // 收集成员数据
+            const memNames = document.getElementsByName('memName[]');
+            const memQqs = document.getElementsByName('memQq[]');
+            const memNicks = document.getElementsByName('memNick[]');
+            const memRanks = document.getElementsByName('memRank[]');
+            const memRoles = document.getElementsByName('memRole[]');
+            const memPhones = document.getElementsByName('memPhone[]');
+            const memSubRadios = [
+                document.querySelector('input[name="memSub1"]:checked'),
+                document.querySelector('input[name="memSub2"]:checked'),
+                document.querySelector('input[name="memSub3"]:checked'),
+                document.querySelector('input[name="memSub4"]:checked'),
+                document.querySelector('input[name="memSub5"]:checked'),
+                document.querySelector('input[name="memSub6"]:checked'),
+                document.querySelector('input[name="memSub7"]:checked')
+            ];
+
+            for (let i = 0; i < 7; i++) {
+                if (memNames[i].value) {
+                    formData.members.push({
+                        seq: i + 1,
+                        name: memNames[i].value,
+                        qq: memQqs[i].value || '无',
+                        nick: memNicks[i].value || '无',
+                        rank: memRanks[i].value || '无',
+                        role: memRoles[i].value || '无',
+                        isSub: memSubRadios[i] ? memSubRadios[i].value : '否',
+                        phone: memPhones[i].value || '无'
+                    });
+                }
+            }
+
+            // 生成报名回执
+            generateReceipt(formData);
+
+            // 显示回执弹窗
+            document.getElementById('receiptModal').classList.remove('hidden');
+
+            // 重置按钮状态
+            submitBtn.innerHTML = '<<i class="fa-solid fa-save mr-2"></</i>生成报名回执并提交';
+            submitBtn.disabled = false;
+            isSubmitting = false;
+
+            return false;
+        }
+
+        // 生成报名回执内容
+        function generateReceipt(data) {
+            const receiptContent = document.getElementById('receiptContent');
+            const date = new Date().toLocaleString('zh-CN');
+            const receiptNum = 'FIRE-' + Date.now().toString().slice(-8); // 生成随机回执编号
+
+            let html = `
+                <p class="text-center font-bold text-white text-lg mb-4">无畏契约FIRE杯报名回执</p>
+                <p>回执编号：<span class="text-primary">${receiptNum}</span></p>
+                <p>提交时间：${date}</p>
+                <hr class="my-3 border-gray-700">
+                <h4 class="font-bold text-white">一、战队基础信息</h4>
+                <p>战队名称：${data.teamName}</p>
+                <p>战队人数：${data.teamNum}人</p>
+                <p>队长姓名：${data.capName}</p>
+                <p>队长联系电话：${data.capPhone}</p>
+                <p>队长QQ账号：${data.capQq}</p>
+                <p>队长电子邮箱：${data.capEmail}</p>
+                <p>战队口号：${data.teamSlogan}</p>
+                <hr class="my-3 border-gray-700">
+                <h4 class="font-bold text-white">二、战队成员信息</h4>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm border-collapse">
+                        <thead>
+                            <tr class="border-b border-gray-700">
+                                <<th class="py-1 px-2 text-left">序号</</th>
+                                <<th class="py-1 px-2 text-left">姓名</</th>
+                                <<th class="py-1 px-2 text-left">QQ号</</th>
+                                <<th class="py-1 px-2 text-left">游戏昵称</</th>
+                                <<th class="py-1 px-2 text-left">段位</</th>
+                                <<th class="py-1 px-2 text-left">定位</</th>
+                                <<th class="py-1 px-2 text-left">替补</</th>
+                                <<th class="py-1 px-2 text-left">手机号</</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+
+            data.members.forEach(mem => {
+                html += `
+                    <tr class="border-b border-gray-800">
+                        <td class="py-1 px-2">${mem.seq}</td>
+                        <td class="py-1 px-2">${mem.name}</td>
+                        <td class="py-1 px-2">${mem.qq}</td>
+                        <td class="py-1 px-2">${mem.nick}</td>
+                        <td class="py-1 px-2">${mem.rank}</td>
+                        <td class="py-1 px-2">${mem.role}</td>
+                        <td class="py-1 px-2">${mem.isSub}</td>
+                        <td class="py-1 px-2">${mem.phone}</td>
+                    </tr>
+                `;
+            });
+
+            html += `
+                        </tbody>
+                    </table>
+                </div>
+                <hr class="my-3 border-gray-700">
+                <h4 class="font-bold text-white">三、重要提示</h4>
+                <p>1. 请将此回执截图或下载后，与报名信息一同发送至官方邮箱：2823259492@qq.com</p>
+                <p>2. 邮件主题格式：Fire杯-战队名称-参赛赛道</p>
+                <p>3. 审核结果将通过队长预留的电话/QQ/邮箱通知，请保持通讯畅通</p>
+                <p>4. 本回执仅为报名信息确认，最终参赛资格以主办方审核通过为准</p>
+            `;
+
+            receiptContent.innerHTML = html;
+        }
+
+        // 弹窗关闭按钮
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('receiptModal').classList.add('hidden');
+        });
+
+        // 打印回执
+        document.getElementById('printReceipt').addEventListener('click', function() {
+            const receiptContent = document.getElementById('receiptContent').innerHTML;
+            const originalContent = document.body.innerHTML;
+            
+            document.body.innerHTML = `
+                <div class="p-8 bg-white text-black">
+                    ${receiptContent}
+                </div>
+            `;
+            
+            window.print();
+            document.body.innerHTML = originalContent;
+            window.location.reload(); // 刷新页面恢复状态
+        });
+
+        // 下载回执（生成PDF，需引入jsPDF库，这里模拟下载）
+        document.getElementById('downloadReceipt').addEventListener('click', function() {
+            alert('回执已生成，可通过打印功能导出为PDF保存');
+            // 实际项目中可引入jsPDF库实现真正下载，此处为简化处理
+        });
+
+        // 表单输入校验提示
+        const inputs = document.querySelectorAll('input[required], select[required]');
+        inputs.forEach(input => {
+            input.addEventListener('invalid', function(e) {
+                e.preventDefault();
+                let message = '';
+                if (this.type === 'tel') {
+                    message = '请输入有效的手机号';
+                } else if (this.type === 'email') {
+                    message = '请输入有效的电子邮箱';
+                } else if (this.name.includes('memQq') || this.id === 'capQq') {
+                    message = '请输入有效的QQ号（5-13位数字）';
+                } else if (this.id === 'teamNum') {
+                    message = '请输入5-7之间的数字';
+                } else {
+                    message = '此字段为必填项';
+                }
+                alert(message);
+            });
+        });
+    </script>
+</body>
+</html>
